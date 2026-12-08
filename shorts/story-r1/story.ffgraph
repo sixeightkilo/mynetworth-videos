@@ -1,0 +1,33 @@
+[0:v]fps=24,setsar=1,format=yuv420p,split=2[h1][h2];
+[h1]trim=end_frame=48,setpts=PTS-STARTPTS[v1];
+[h2]trim=start_frame=70:end_frame=97,setpts=PTS-STARTPTS[v2];
+[v1][v2]concat=n=2:v=1:a=0,
+drawbox=x=82:y=1420:w=916:h=146:color=0x142238@0.90:t=fill:enable='lt(t,2.02)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='How do I keep track':fontsize=48:fontcolor=white:x=(w-tw)/2:y=1439:enable='lt(t,2.02)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='of all my investments?':fontsize=48:fontcolor=white:x=(w-tw)/2:y=1496:enable='lt(t,2.02)'[hook];
+[1:v]fps=24,trim=end_frame=156,setpts=PTS-STARTPTS,
+scale=810:1756:flags=lanczos:out_color_matrix=bt709,
+crop=810:1660:0:48,
+tpad=start_mode=clone:start=30:stop_mode=clone:stop=105,trim=end_frame=291,setpts=PTS-STARTPTS,
+pad=1080:1920:100:175:color=0xEFF4FA,setsar=1,
+drawbox=x=97:y=172:w=816:h=1666:color=0xCFDCE9:t=3,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='One clean dashboard.':fontsize=56:fontcolor=0x142238:x=(w-tw)/2:y=45:enable='lt(t,7.75)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='Private by design.':fontsize=56:fontcolor=0x142238:x=(w-tw)/2:y=45:enable='gte(t,7.75)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Stocks, mutual funds, ETFs and bonds':fontsize=39:fontcolor=0x344D66:x=(w-tw)/2:y=115:enable='lt(t,7.75)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Your data stays on your phone.':fontsize=39:fontcolor=0x344D66:x=(w-tw)/2:y=115:enable='gte(t,7.75)',
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Demo portfolio':fontsize=32:fontcolor=0x344D66:x=100:y=1850,format=yuv420p[demo];
+color=c=white:s=1080x1920:r=24,trim=end_frame=114[card];
+[2:v]format=rgba,scale=-2:254:flags=lanczos[logo];
+[card][logo]overlay=x=(W-w)/2:y=490:format=auto,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='MyNetWorth':fontsize=90:fontcolor=0x142238:x=(w-tw)/2:y=760,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Private by design':fontsize=54:fontcolor=0x237BAE:x=(w-tw)/2:y=910,
+drawbox=x=310:y=1015:w=460:h=4:color=0x237BAE:t=fill,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='Available on Android':fontsize=49:fontcolor=0x142238:x=(w-tw)/2:y=1090,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='mynetworth.in':fontsize=46:fontcolor=0x344D66:x=(w-tw)/2:y=1190,format=yuv420p[end];
+[hook][demo][end]concat=n=3:v=1:a=0,settb=1/24,setpts=N[v];
+[0:a]asplit=2[d1][d2];
+[d1]atrim=end=2,asetpts=PTS-STARTPTS,afade=t=out:st=1.98:d=0.02[p1];
+[d2]atrim=start=2.9166667:end=4.92,asetpts=PTS-STARTPTS,afade=t=in:d=0.025,afade=t=out:st=1.90:d=0.095[p2];
+[p1][p2]concat=n=2:v=0:a=1,volume=-2dB,apad=whole_dur=20[dialogue];
+[3:a]atrim=duration=20,asetpts=PTS-STARTPTS,volume=-8dB,afade=t=in:d=0.25,afade=t=out:st=18.5:d=1.5[music];
+[dialogue][music]amix=inputs=2:normalize=0:duration=first[a]

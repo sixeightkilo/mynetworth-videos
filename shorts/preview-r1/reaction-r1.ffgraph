@@ -1,0 +1,22 @@
+[0:v]fps=24,trim=end_frame=66,setpts=PTS-STARTPTS,setsar=1,
+drawbox=x=82:y=200:w=916:h=236:color=0x142238@0.90:t=fill,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='Track all your investments.':fontsize=54:fontcolor=white:x=(w-tw)/2:y=244,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Your data stays on your phone.':fontsize=46:fontcolor=0xCDEBFF:x=(w-tw)/2:y=335,format=yuv420p[hook];
+[1:v]fps=24,trim=end_frame=156,setpts=PTS-STARTPTS,
+scale=576:1248:flags=lanczos:out_color_matrix=bt709,
+tpad=start_mode=clone:start=24,
+pad=1080:1920:226:395:color=0xEFF4FA,setsar=1,
+drawbox=x=223:y=392:w=582:h=1254:color=0xCFDCE9:t=3,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='One clean dashboard.':fontsize=66:fontcolor=0x142238:x=(w-tw)/2:y=210,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Stocks, mutual funds, ETFs and bonds':fontsize=43:fontcolor=0x344D66:x=(w-tw)/2:y=305,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Demo portfolio':fontsize=32:fontcolor=0x344D66:x=226:y=1668,format=yuv420p[demo];
+color=c=white:s=1080x1920:r=24,trim=end_frame=114[card];
+[2:v]format=rgba,scale=-2:254:flags=lanczos[logo];
+[card][logo]overlay=x=(W-w)/2:y=490:format=auto,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='MyNetWorth':fontsize=90:fontcolor=0x142238:x=(w-tw)/2:y=760,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Private by design':fontsize=54:fontcolor=0x237BAE:x=(w-tw)/2:y=910,
+drawbox=x=310:y=1015:w=460:h=4:color=0x237BAE:t=fill,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='Available on Android':fontsize=49:fontcolor=0x142238:x=(w-tw)/2:y=1090,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='mynetworth.in':fontsize=46:fontcolor=0x344D66:x=(w-tw)/2:y=1190,format=yuv420p[end];
+[hook][demo][end]concat=n=3:v=1:a=0[v];
+[3:a]atrim=duration=15,asetpts=PTS-STARTPTS,volume=-5dB,afade=t=in:d=0.25,afade=t=out:st=13.5:d=1.5[a]
