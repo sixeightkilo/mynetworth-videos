@@ -1,0 +1,5 @@
+[0:a]aresample=48000,asetpts=PTS-STARTPTS,volume=-2dB,apad,atrim=end_sample=902000[dialogue];
+[1:a]aresample=48000,asetpts=PTS-STARTPTS,atrim=end_sample=902000,
+volume='pow(10,(7+7*clip((t-10.0416667)/0.6,0,1))/20)':eval=frame,
+afade=t=in:st=0:d=0.25,afade=t=out:st=17.2916667:d=1.5[music];
+[dialogue][music]amix=inputs=2:normalize=0:duration=first[a]

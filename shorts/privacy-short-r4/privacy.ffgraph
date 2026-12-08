@@ -1,0 +1,15 @@
+[0:v]fps=24,setsar=1,format=yuv420p,trim=end_frame=241,setpts=PTS-STARTPTS[hook];
+[4:v]format=rgba,split=2[dashboard_frame][sip_frame];
+[1:v]scale=710:1540:flags=lanczos,setsar=1,pad=1080:1920:172:227:color=0xEFF4FA[dashboard_canvas];
+[dashboard_canvas][dashboard_frame]overlay=format=auto,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='MyNetWorth':fontsize=42:fontcolor=0x237BAE:x=(w-tw)/2:y=48,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='No phone number. No email.':fontsize=54:fontcolor=0x142238:x=(w-tw)/2:y=105,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Demo portfolio':fontsize=32:fontcolor=0x344D66:x=(w-tw)/2:y=1842,format=yuv420p,trim=end_frame=48,setpts=PTS-STARTPTS[dashboard];
+[2:v]scale=710:1540:flags=lanczos,setsar=1,pad=1080:1920:172:227:color=0xEFF4FA[sip_canvas];
+[sip_canvas][sip_frame]overlay=format=auto,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='MyNetWorth':fontsize=42:fontcolor=0x237BAE:x=(w-tw)/2:y=48,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='Track your SIPs.':fontsize=54:fontcolor=0x142238:x=(w-tw)/2:y=105,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Demo portfolio':fontsize=32:fontcolor=0x344D66:x=(w-tw)/2:y=1842,format=yuv420p,trim=end_frame=48,setpts=PTS-STARTPTS,fade=t=out:s=40:n=7:color=white[sip];
+color=c=white:s=1080x1920:r=24,trim=end_frame=114[card];
+[3:v]format=rgba,scale=-2:254:flags=lanczos[logo];
+[card][logo]overlay=x=(W-w)/2:y=490:format=auto,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='MyNetWorth':fontsize=90:fontcolor=0x142238:x=(w-tw)/2:y=760,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Private by design':fontsize=54:fontcolor=0x237BAE:x=(w-tw)/2:y=910,
+drawbox=x=310:y=1015:w=460:h=4:color=0x237BAE:t=fill,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='Available on Android':fontsize=49:fontcolor=0x142238:x=(w-tw)/2:y=1090,
+drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='mynetworth.in':fontsize=46:fontcolor=0x344D66:x=(w-tw)/2:y=1190,format=yuv420p,fade=t=in:s=0:n=8:color=white[end];
+[hook][dashboard][sip][end]concat=n=4:v=1:a=0,settb=1/24,setpts=N[v]
